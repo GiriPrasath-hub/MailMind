@@ -1,0 +1,153 @@
+name: mailmind
+version: "1.0.0"
+description: >
+  MailMind is an OpenEnv reinforcement learning environment for AI email triage.
+  An agent learns to classify emails, extract intent, assign priority, and generate
+  professional responses across three difficulty levels.
+
+author: MailMind Team
+license: MIT
+tags:
+  - nlp
+  - email
+  - triage
+  - classification
+  - response-generation
+  - reinforcement-learning
+
+environment:
+  type: text
+  modality: language
+  interaction: sequential
+  episode_termination: all_stages_complete_or_max_steps_reached
+
+observation_space:
+  type: object
+  properties:
+    email_id:
+      type: string
+      description: Unique identifier of the email
+    email_subject:
+      type: string
+      description: Subject line of the email
+    email_body:
+      type: string
+      description: Full body text of the email
+    current_stage:
+      type: string
+      enum: [classify, intent, priority, reply, done]
+      description: The current required action stage
+    required_stages:
+      type: array
+      items:
+        type: string
+      description: Ordered list of stages required for this task level
+    completed_stages:
+      type: array
+      items:
+        type: string
+      description: Stages already completed in this episode
+    history:
+      type: array
+      description: Timestep-by-timestep action history with scores
+    total_reward:
+      type: number
+      minimum: -1.0
+      maximum: 1.0
+      description: Cumulative reward for this episode
+    step_count:
+      type: integer
+    max_steps:
+      type: integer
+    task_level:
+      type: string
+      enum: [easy, medium, hard]
+    done:
+      type: boolean
+
+action_space:
+  type: object
+  properties:
+    action_type:
+      type: string
+      enum: [classify, intent, priority, reply]
+      description: Type of action to take
+    value:
+      type: string
+      description: >
+        For classify: one of [complaint, inquiry, feedback, support, billing, business, security, legal]
+        For intent: snake_case intent label (e.g., track_order, refund_request, bug_report)
+        For priority: one of [low, medium, high, urgent]
+        For reply: full professional response text
+
+reward:
+  type: stepwise
+  range: [-0.15, 0.30]
+  description: >
+    Each stage contributes a weighted reward when correctly completed.
+    Penalties apply for wrong-stage actions, repeated actions, or invalid values.
+  breakdown:
+    classify: 0.25
+    intent: 0.25
+    priority: 0.20
+    reply: 0.30
+  penalties:
+    wrong_stage: -0.10
+    repeated_action: -0.05
+    invalid_value: -0.05
+
+tasks:
+  - id: easy
+    description: >
+      Email classification only. Agent must correctly categorize the email
+      into one of 8 categories.
+    stages: [classify]
+    max_steps: 3
+    emails: 3
+
+  - id: medium
+    description: >
+      Classification, intent extraction, and priority assignment.
+      Agent must complete all three stages correctly.
+    stages: [classify, intent, priority]
+    max_steps: 6
+    emails: 5
+
+  - id: hard
+    description: >
+      Full pipeline including professional response generation.
+      Response is graded on apology presence, issue acknowledgment, and resolution intent.
+    stages: [classify, intent, priority, reply]
+    max_steps: 8
+    emails: 4
+
+endpoints:
+  reset:
+    method: POST
+    path: /reset
+    description: Start a new episode
+  step:
+    method: POST
+    path: /step
+    description: Take an action
+  state:
+    method: GET
+    path: /state
+    description: Get current observation
+
+inference:
+  script: inference.py
+  format:
+    start: "[START]"
+    step: "[STEP]"
+    end: "[END]"
+  max_duration_minutes: 20
+  required_env_vars:
+    - API_BASE_URL
+    - MODEL_NAME
+    - HF_TOKEN
+
+docker:
+  base_image: python:3.10-slim
+  port: 7860
+  entrypoint: uvicorn app:app --host 0.0.0.0 --port 7860

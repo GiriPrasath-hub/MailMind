@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailMind — AI Email Triage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- Background grain -->
+  <div class="grain"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Mail<em>Mind</em></span>
+      </div>
+      <div class="header-meta">
+        <span class="badge" id="env-status">● Connecting</span>
+        <span class="version-tag">OpenEnv v1.0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main layout -->
+  <main class="main">
+
+    <!-- LEFT COLUMN: Email + Controls -->
+    <section class="col-left">
+
+      <!-- Task Setup -->
+      <div class="panel setup-panel">
+        <div class="panel-label">Episode Setup</div>
+        <div class="setup-row">
+          <div class="field-group">
+            <label class="field-label">Difficulty</label>
+            <div class="seg-control" id="difficulty-control">
+              <button class="seg-btn" data-level="easy">Easy</button>
+              <button class="seg-btn active" data-level="medium">Medium</button>
+              <button class="seg-btn" data-level="hard">Hard</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Email ID <span class="optional">(optional)</span></label>
+            <input type="text" id="email-id-input" class="text-input" placeholder="e.g. email_007" />
+          </div>
+          <button class="btn-primary" id="reset-btn">
+            <span class="btn-icon">↺</span>
+            New Episode
+          </button>
+        </div>
+      </div>
+
+      <!-- Email Viewer -->
+      <div class="panel email-panel" id="email-panel">
+        <div class="panel-label">Email</div>
+        <div class="email-meta" id="email-meta">
+          <span class="email-tag" id="email-id-tag">—</span>
+          <span class="email-level-tag" id="email-level-tag">—</span>
+        </div>
+        <div class="email-subject" id="email-subject">Start a new episode to load an email</div>
+        <div class="email-divider"></div>
+        <div class="email-body" id="email-body">Click "New Episode" above to begin.</div>
+      </div>
+
+      <!-- Action Panel -->
+      <div class="panel action-panel">
+        <div class="panel-label">Action</div>
+        <div class="stage-indicator" id="stage-indicator">
+          <div class="stage-dot waiting"></div>
+          <span id="current-stage-label">Waiting for episode…</span>
+        </div>
+
+        <div class="action-row">
+          <div class="field-group flex-1">
+            <label class="field-label" id="action-value-label">Action Value</label>
+            <div class="action-input-wrapper">
+              <!-- Short value input (classify / intent / priority) -->
+              <input type="text" id="action-value-input" class="text-input" placeholder="e.g. complaint" />
+              <!-- Reply textarea (hidden by default) -->
+              <textarea id="action-reply-input" class="text-input reply-area" placeholder="Write a professional response…" style="display:none"></textarea>
+            </div>
+          </div>
+          <button class="btn-action" id="step-btn" disabled>
+            <span class="btn-icon">→</span>
+            Submit
+          </button>
+        </div>
+
+        <!-- Quick Select Pills -->
+        <div class="quick-pills" id="quick-pills"></div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT COLUMN: Progress + History -->
+    <section class="col-right">
+
+      <!-- Score + Progress -->
+      <div class="panel score-panel">
+        <div class="panel-label">Episode Score</div>
+        <div class="score-display">
+          <div class="score-number" id="score-number">0.0000</div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" id="score-bar" style="width:0%"></div>
+          </div>
+          <div class="score-meta">
+            <span id="steps-label">Step 0 / 0</span>
+            <span id="completion-pct">0%</span>
+          </div>
+        </div>
+
+        <!-- Stage pipeline -->
+        <div class="pipeline" id="pipeline">
+          <div class="pipeline-placeholder">Load an episode to see stages</div>
+        </div>
+      </div>
+
+      <!-- Response Preview -->
+      <div class="panel response-panel" id="response-panel" style="display:none">
+        <div class="panel-label">Last Response</div>
+        <div class="response-text" id="response-text"></div>
+        <div class="response-score-row">
+          <span class="response-score-label">Response Score</span>
+          <span class="response-score-val" id="response-score-val">—</span>
+        </div>
+      </div>
+
+      <!-- Step History Timeline -->
+      <div class="panel history-panel">
+        <div class="panel-label">Step History</div>
+        <div class="timeline" id="timeline">
+          <div class="timeline-empty">Start by classifying the email →</div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+[project]
+name = "mailmind"
+version = "0.1.0"
+description = "AI Email Triage OpenEnv Environment"
+authors = [
+  { name="Giri Prasath", email="giriprasath0322@gmail.com" }
+]
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "pydantic",
+  "requests",
+  "aiofiles",
+  "openenv-core>=0.2.0"
+]
+
+[project.scripts]
+server = "server.app:main"
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"

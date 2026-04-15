@@ -1,0 +1,242 @@
+[
+  {
+    "id": "email_001",
+    "subject": "Order #78432 has not arrived yet",
+    "body": "Hi, I placed an order three weeks ago and it still has not arrived. The tracking page says 'in transit' but nothing has moved in 10 days. I need this for an event this weekend. Can you help?",
+    "expected_classification": "complaint",
+    "expected_intent": "track_order",
+    "expected_priority": "high",
+    "expected_response_keywords": ["apologize", "order", "resolve", "track"],
+    "task_level": "easy"
+  },
+  {
+    "id": "email_002",
+    "subject": "Quick question about your pricing plans",
+    "body": "Hello! I am evaluating your product for our team of 15 people. Could you send me information about your team pricing and whether you offer annual discounts? Thanks!",
+    "expected_classification": "inquiry",
+    "expected_intent": "pricing_info",
+    "expected_priority": "medium",
+    "expected_response_keywords": ["pricing", "team", "discount", "plan"],
+    "task_level": "easy"
+  },
+  {
+    "id": "email_003",
+    "subject": "Thank you for the amazing support!",
+    "body": "I just wanted to say that your support team went above and beyond last week. Sarah was incredibly helpful and resolved my issue in minutes. You have earned a loyal customer!",
+    "expected_classification": "feedback",
+    "expected_intent": "positive_feedback",
+    "expected_priority": "low",
+    "expected_response_keywords": ["thank", "appreciate", "feedback"],
+    "task_level": "easy"
+  },
+  {
+    "id": "email_004",
+    "subject": "Cannot login - urgent, client meeting in 1 hour",
+    "body": "My account is completely locked out and I have a major client presentation in one hour. I have tried resetting my password three times but the reset email never arrives. Please help ASAP!",
+    "expected_classification": "support",
+    "expected_intent": "account_access",
+    "expected_priority": "urgent",
+    "expected_response_keywords": ["apologize", "account", "resolve", "immediately"],
+    "task_level": "medium"
+  },
+  {
+    "id": "email_005",
+    "subject": "Partnership and integration opportunity",
+    "body": "I am the CTO at TechFlow Inc. We have been using your API for 6 months and love it. We would like to explore a deeper integration partnership and potentially co-market to our 50,000 user base. Who should I speak with?",
+    "expected_classification": "business",
+    "expected_intent": "partnership",
+    "expected_priority": "high",
+    "expected_response_keywords": ["partnership", "team", "discuss", "opportunity"],
+    "task_level": "medium"
+  },
+  {
+    "id": "email_006",
+    "subject": "Billing charge I don't recognize",
+    "body": "I noticed a $149 charge on my credit card from your company dated November 15th. I do not recall authorizing this charge and would like either an explanation or a full refund immediately. My account email is john.smith@example.com.",
+    "expected_classification": "billing",
+    "expected_intent": "refund_request",
+    "expected_priority": "high",
+    "expected_response_keywords": ["apologize", "charge", "refund", "review"],
+    "task_level": "medium"
+  },
+  {
+    "id": "email_007",
+    "subject": "URGENT: Data breach concern + account cancellation + legal notice",
+    "body": "I am writing to report a serious security incident. Yesterday I noticed unauthorized logins from three different countries on my account. My sensitive business data may have been compromised. I want to immediately cancel my account AND receive a full refund for the past 6 months AND be informed about what data was accessed. My lawyer has advised me to keep records of all communications. This is extremely urgent.",
+    "expected_classification": "security",
+    "expected_intent": "data_breach_report",
+    "expected_priority": "urgent",
+    "expected_response_keywords": ["apologize", "security", "investigate", "data", "immediately"],
+    "task_level": "hard"
+  },
+  {
+    "id": "email_008",
+    "subject": "Feature request: bulk export + API rate limits + SLA question",
+    "body": "Hi team, I have three separate asks: 1) We need bulk CSV export for our 50k records - current one-by-one approach is unusable. 2) Our API calls are hitting rate limits during peak hours (9am-11am EST) - can we get higher limits or priority access? 3) What is your SLA for enterprise customers? We are currently on a Pro plan but evaluating Enterprise. All three affect our Q1 roadmap decision.",
+    "expected_classification": "inquiry",
+    "expected_intent": "feature_request",
+    "expected_priority": "high",
+    "expected_response_keywords": ["export", "API", "SLA", "enterprise", "address"],
+    "task_level": "hard"
+  },
+  {
+    "id": "email_009",
+    "subject": "Requesting refund - product not as described",
+    "body": "The product I received is completely different from what was shown on your website. The photos showed a blue device but I received a gray one. The specifications said 10-hour battery but mine dies in 4 hours. I want a full refund and return label. Order number: #99201.",
+    "expected_classification": "complaint",
+    "expected_intent": "refund_request",
+    "expected_priority": "high",
+    "expected_response_keywords": ["apologize", "refund", "return", "resolve"],
+    "task_level": "medium"
+  },
+  {
+    "id": "email_010",
+    "subject": "Compliance audit: GDPR data request + deletion",
+    "body": "As per GDPR Article 15 and 17, I formally request: (1) A complete copy of all personal data you hold about me, (2) Deletion of all my data within 72 hours, (3) Confirmation of which third parties my data has been shared with, (4) A record of all processing activities. This is a legally binding request. My account: user.privacy@example.com. Please confirm receipt within 24 hours.",
+    "expected_classification": "legal",
+    "expected_intent": "gdpr_request",
+    "expected_priority": "urgent",
+    "expected_response_keywords": ["GDPR", "data", "comply", "request", "confirm"],
+    "task_level": "hard"
+  },
+  {
+    "id": "email_011",
+    "subject": "How do I upgrade my plan?",
+    "body": "I am currently on the Basic plan and want to upgrade to Pro. What is the process? Will my current data be preserved? And is there a trial period before I am charged?",
+    "expected_classification": "inquiry",
+    "expected_intent": "upgrade_request",
+    "expected_priority": "medium",
+    "expected_response_keywords": ["upgrade", "data", "plan", "trial"],
+    "task_level": "easy"
+  },
+  {
+    "id": "email_012",
+    "subject": "App crashes every time I try to export",
+    "body": "Your mobile app crashes instantly whenever I tap the Export button. I have tried reinstalling, restarting my phone, clearing cache - nothing works. I am using iPhone 14 Pro, iOS 17.2, app version 3.4.1. This started after your last update. Please fix this or provide a workaround.",
+    "expected_classification": "support",
+    "expected_intent": "bug_report",
+    "expected_priority": "high",
+    "expected_response_keywords": ["apologize", "bug", "fix", "update", "team"],
+    "task_level": "medium"
+  },
+  {
+    "id": "email_013",
+    "subject": "Wrong item delivered - need exchange",
+    "body": "I ordered a size Large red hoodie (Order #55123) but received a size Small in black. This is completely wrong. I have a photographic event tomorrow and I specifically needed this item. Please arrange an urgent exchange or send the correct item via express shipping today.",
+    "expected_classification": "complaint",
+    "expected_intent": "refund_request",
+    "expected_priority": "urgent",
+    "expected_response_keywords": ["apologize", "exchange", "resolve", "immediately"],
+    "task_level": "easy"
+  },
+  {
+    "id": "email_014",
+    "subject": "Subscription auto-renewed without my consent",
+    "body": "I cancelled my subscription three months ago through your website. However, my credit card was just charged $299 for an annual renewal. I have a screenshot of the cancellation confirmation. I want an immediate refund and written confirmation that my account is cancelled. This is unacceptable.",
+    "expected_classification": "billing",
+    "expected_intent": "refund_request",
+    "expected_priority": "high",
+    "expected_response_keywords": ["apologize", "refund", "cancellation", "resolve"],
+    "task_level": "medium"
+  },
+  {
+    "id": "email_015",
+    "subject": "Your product helped me land a big contract!",
+    "body": "I just wanted to share some good news - using your platform helped my small business land a $200,000 contract last month! The automated reporting feature specifically saved me hours of work and impressed our client with professional outputs. Thank you for building something so genuinely useful.",
+    "expected_classification": "feedback",
+    "expected_intent": "positive_feedback",
+    "expected_priority": "low",
+    "expected_response_keywords": ["congratulations", "thank", "appreciate", "success"],
+    "task_level": "easy"
+  },
+  {
+    "id": "email_016",
+    "subject": "Two-factor authentication is locking me out repeatedly",
+    "body": "Every time I try to log in, the 2FA code sent to my phone arrives after it has already expired. I have tried five times today and cannot access my account at all. I have $4,000 worth of active campaigns running and cannot manage them. This is costing me money right now.",
+    "expected_classification": "support",
+    "expected_intent": "account_access",
+    "expected_priority": "urgent",
+    "expected_response_keywords": ["apologize", "2FA", "account", "resolve", "immediately"],
+    "task_level": "medium"
+  },
+  {
+    "id": "email_017",
+    "subject": "API documentation is outdated - endpoints returning 404",
+    "body": "Several endpoints in your v2 API documentation are returning 404 errors. Specifically: /api/v2/reports/export and /api/v2/users/bulk-update. Our engineering team has spent three days debugging this only to find the docs do not match the actual API. We have a product launch next week. Is there updated documentation or a migration guide?",
+    "expected_classification": "support",
+    "expected_intent": "bug_report",
+    "expected_priority": "high",
+    "expected_response_keywords": ["apologize", "API", "documentation", "resolve", "team"],
+    "task_level": "medium"
+  },
+  {
+    "id": "email_018",
+    "subject": "Acquisition interest in your company",
+    "body": "I represent a private equity firm managing $2.4 billion in assets. We have been following your company for 18 months and believe there is a compelling acquisition opportunity. Our partners would like to schedule a confidential call with your CEO or CFO to discuss a potential transaction in the $40-60 million range. Please treat this as strictly confidential.",
+    "expected_classification": "business",
+    "expected_intent": "partnership",
+    "expected_priority": "high",
+    "expected_response_keywords": ["team", "discuss", "schedule", "confidential"],
+    "task_level": "hard"
+  },
+  {
+    "id": "email_019",
+    "subject": "How do I reset my password?",
+    "body": "I forgot my password and cannot log in. I clicked 'Forgot Password' but the email has not arrived in the last 30 minutes. I checked spam. My email is user@gmail.com. Can you help me get back into my account?",
+    "expected_classification": "support",
+    "expected_intent": "account_access",
+    "expected_priority": "medium",
+    "expected_response_keywords": ["password", "reset", "email", "account"],
+    "task_level": "easy"
+  },
+  {
+    "id": "email_020",
+    "subject": "Interested in reselling your software to our clients",
+    "body": "We run a digital agency with 200+ small business clients across Southeast Asia. We believe your software would be an excellent addition to our offerings. Do you have a reseller or white-label program? We would be looking to onboard 50-100 clients in the first 6 months and would need custom branding options.",
+    "expected_classification": "business",
+    "expected_intent": "partnership",
+    "expected_priority": "high",
+    "expected_response_keywords": ["reseller", "program", "discuss", "team"],
+    "task_level": "medium"
+  },
+  {
+    "id": "email_021",
+    "subject": "Data exported incorrectly - missing 3 months of records",
+    "body": "I ran a full data export yesterday for an audit and discovered it is missing all records from January through March. This is critical data I need for a regulatory submission due in 48 hours. The export shows 'complete' but the records are simply not there. I need this resolved immediately.",
+    "expected_classification": "support",
+    "expected_intent": "bug_report",
+    "expected_priority": "urgent",
+    "expected_response_keywords": ["apologize", "data", "export", "resolve", "immediately"],
+    "task_level": "hard"
+  },
+  {
+    "id": "email_022",
+    "subject": "Employee terminated - need to revoke access and transfer data",
+    "body": "We had to let go of an employee (james.cooper@ourcompany.com) today who was an admin on our account. I need to: 1) Immediately revoke all his access, 2) Transfer ownership of his projects to me, 3) Get a log of all actions he took in the last 30 days, 4) Ensure he cannot access any backed-up data. Please treat this as urgent.",
+    "expected_classification": "security",
+    "expected_intent": "account_access",
+    "expected_priority": "urgent",
+    "expected_response_keywords": ["access", "revoke", "security", "immediately", "resolve"],
+    "task_level": "hard"
+  },
+  {
+    "id": "email_023",
+    "subject": "Can you integrate with Shopify and Zapier?",
+    "body": "Before I commit to a paid plan, I have a few quick questions: Do you have a native Shopify integration for syncing orders? Does your platform connect with Zapier? And can I import existing customer data from a CSV? I have about 8,000 customer records to bring over.",
+    "expected_classification": "inquiry",
+    "expected_intent": "pricing_info",
+    "expected_priority": "medium",
+    "expected_response_keywords": ["integration", "Shopify", "Zapier", "import"],
+    "task_level": "easy"
+  },
+  {
+    "id": "email_024",
+    "subject": "Multiple issues: slow dashboard + incorrect analytics + billing discrepancy",
+    "body": "I have been patient but now have three separate problems I need addressed: (1) The dashboard takes 45+ seconds to load - this has been happening for two weeks. (2) My analytics report shows 12,000 page views but Google Analytics shows 18,000 for the same period - a 50% discrepancy. (3) I was billed for the Enterprise tier last month but I am on the Pro plan. I want all three resolved and a credit for the billing error. I am considering cancelling if these are not fixed this week.",
+    "expected_classification": "complaint",
+    "expected_intent": "bug_report",
+    "expected_priority": "high",
+    "expected_response_keywords": ["apologize", "resolve", "billing", "investigate", "credit"],
+    "task_level": "hard"
+  }
+]
